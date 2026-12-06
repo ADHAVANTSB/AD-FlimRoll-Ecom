@@ -4,6 +4,19 @@ import type { Content } from "@prismicio/client"
 defineProps(getSliceComponentProps<Content.CartSlice>())
 
 const { items, removeItem, totalPrice } = useCart()
+
+const demoCheckout = useRuntimeConfig().public.demoCheckout
+
+// Without Stripe, static hosting has no checkout endpoint: complete the order locally.
+function onSubmit(event: Event) {
+	if (!demoCheckout) {
+		return
+	}
+
+	event.preventDefault()
+	useCart().clear()
+	useRouter().push({ path: "/thanks", query: { order: "completed" } })
+}
 </script>
 
 <template>
@@ -13,6 +26,7 @@ const { items, removeItem, totalPrice } = useCart()
 		class="bounded rich-text min-h-screen flex flex-col"
 		method="POST"
 		action="/api/checkout"
+		@submit="onSubmit"
 		v-bind="getSceneAttributes({
 			position: 'center',
 			model: $prismic.isFilled.contentRelationship(slice.primary.product) ? slice.primary.product.uid : undefined,

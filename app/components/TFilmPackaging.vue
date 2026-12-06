@@ -4,8 +4,8 @@ defineProps<{ model: string }>()
 
 <template>
 	<TModel
-		model="/packaging/packaging.gltf"
-		:map="`/textures/${model}-packaging-min.jpg`"
+		model="packaging/packaging.gltf"
+		:map="`textures/${model}-packaging-min.jpg`"
 		v-bind="$attrs"
 	/>
 </template>

@@ -196,7 +196,7 @@ useGSAP((isReducedMotion) => {
 
 	<Suspense>
 		<Environment
-			files="/textures/lobby.hdr"
+			files="textures/lobby.hdr"
 			:environment-intensity="0.25"
 		/>
 	</Suspense>
