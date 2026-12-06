@@ -1,9 +1,21 @@
 {
-	"name": "nuxt-app",
+	"name": "adhavan-farbe-ecommerce",
+	"description": "ADHAVAN's recreation of the Farbe 3D film eCommerce experience, statically deployed on GitHub Pages.",
 	"type": "module",
 	"private": true,
 	"packageManager": "pnpm@10.16.1",
-	"author": "Prismic <contact@prismic.io> (https://prismic.io)",
+	"homepage": "https://adhavantsb.github.io/AD-FlimRoll-Ecom/",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ADHAVANTSB/AD-FlimRoll-Ecom.git"
+	},
+	"author": "Adhavan T S B",
+	"contributors": [
+		{
+			"name": "Prismic",
+			"url": "https://prismic.io"
+		}
+	],
 	"license": "Apache-2.0",
 	"scripts": {
 		"build": "nuxt build",

@@ -1,120 +1,119 @@
-[![Farbe.film YouTube Thumbnail](https://images.prismic.io/prismic-main/aN0wJJ5xUNkB1XnE_farbe-course.png?auto=format,compress)][course-youtube]
+# ADHAVAN — Farbe 3D Film eCommerce
 
-# Farbe.film - 3D eCommerce website
+A recreation of the Farbe 3D film eCommerce experience, adapted and deployed by **Adhavan T S B** as an independent GitHub Pages project.
 
-> [!NOTE]
-> This is the finished code for a Prismic course. It is archived and no longer updated. To start a new Prismic project with Nuxt, see the [Nuxt guide](https://prismic.io/docs/nuxt).
+**Live site:** https://adhavantsb.github.io/AD-FlimRoll-Ecom/
+**Repository:** https://github.com/ADHAVANTSB/AD-FlimRoll-Ecom
 
-- [Live demo][live-demo]
-- [Play on Stackblitz][stackblitz-demo]
-- [Learn how to build this website on YouTube][course-youtube]
-- Documentations: [Nuxt](https://nuxt.com), [Prismic](https://prismic.io/docs/nuxt), [TresJS](https://docs.tresjs.org), [GSAP](https://gsap.com/docs/v3), [Stripe](https://docs.stripe.com/api?lang=node), [Tailwind CSS](https://tailwindcss.com/docs/styling-with-utility-classes)
+![ADHAVAN Farbe homepage](docs/screenshots/home.png)
 
-[![Deploy to Vercel](https://vercel.com/button)][vercel-deploy]
+## About
 
-## Quick Start
+This project recreates the Farbe storefront experience: a scroll-driven 3D hero with animated film canisters and packaging, product sections, a persistent cart, and a complete checkout-style flow.
 
-```bash [Terminal]
-npx nuxi@latest init -t github:prismicio-community/nuxt-starter-prismic-farbe#HEAD farbe
-```
+The application is built with Nuxt 4 and renders content from Prismic. The 3D scene uses TresJS and Three.js with GLTF models and an HDR environment. GSAP drives the scroll transitions, and Tailwind CSS handles the responsive layout.
 
-To get your own Prismic repository instance and start managing your own content, also run:
-```bash [Terminal]
-cd farbe
-npx @slicemachine/init@latest
-```
+The site is statically generated and hosted entirely on GitHub Pages. No external hosting account, deployment CLI, or paid service is required.
 
-## Setup
+## Screenshots
 
-Make sure to install the dependencies:
+| Home | Cart |
+| --- | --- |
+| ![Home page](docs/screenshots/home.png) | ![Cart with a product](docs/screenshots/cart.png) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile.png" width="320" alt="Mobile layout">
+</p>
+
+## Features
+
+- Interactive 3D film canisters and packaging, rendered in the browser with TresJS and Three.js
+- Scroll-linked camera and product transitions powered by GSAP
+- Prismic-driven pages, navigation, products, and footer content
+- Product catalogue with EUR pricing and add-to-cart interactions
+- Cart persisted in `localStorage` across sessions
+- Demo checkout flow that clears the cart and redirects to the thank-you page
+- Responsive layouts for desktop, tablet, and mobile
+- Static generation with Nuxt and automatic deployment through GitHub Actions
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Nuxt 4, Vue 3 |
+| Content | Prismic (`@nuxtjs/prismic`) |
+| 3D | TresJS, Three.js, `@tresjs/cientos` |
+| Motion | GSAP |
+| Styling | Tailwind CSS 4 |
+| Icons and fonts | `@nuxt/fonts`, local assets |
+| Payments (optional) | Stripe via `@unlok-co/nuxt-stripe` |
+| Hosting | GitHub Pages |
+
+## Local development
+
+Requirements: Node.js 22+ and pnpm 10.16.1.
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+pnpm dev
 ```
 
-## Development Server
+The development server runs at `http://localhost:3000`.
 
-Start the development server on `http://localhost:3000`:
+Useful commands:
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+pnpm lint       # Lint the project
+pnpm generate   # Generate the static site
+pnpm preview    # Preview the generated site
 ```
 
-## Production
+## Production build
 
-Build the application for production:
+The production build is a fully static export:
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+pnpm generate
 ```
 
-Locally preview production build:
+The output is written to `.output/public`. When deploying to a GitHub Pages project site, set the base path at build time:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+NUXT_APP_BASE_URL=/AD-FlimRoll-Ecom/ pnpm generate
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Deployment
 
-## License
+Deployment is handled by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
-```
-Copyright 2013-2025 Prismic <contact@prismic.io> (https://prismic.io)
+1. Push to `main` (or run the workflow manually).
+2. GitHub Actions installs dependencies and runs `pnpm generate` with the correct base path.
+3. The generated site is uploaded as a Pages artifact and deployed with `actions/deploy-pages`.
+4. The live site is published at the repository's GitHub Pages URL.
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
+Repository settings required once: **Settings → Pages → Build and deployment → Source: GitHub Actions**. No personal access token or external hosting account is needed.
 
-    http://www.apache.org/licenses/LICENSE-2.0
+## Static hosting and payments
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-```
+GitHub Pages only serves static files. It cannot run the server endpoints in `server/api` at request time.
 
-[live-demo]: https://nuxt-starter-prismic-farbe.vercel.app
-[stackblitz-demo]: https://stackblitz.com/github/prismicio-community/nuxt-starter-prismic-farbe
-[vercel-deploy]: https://vercel.com/new/clone?repository-name=farbe&repository-url=https%3A%2F%2Fgithub.com%2Fprismicio-community%2Fnuxt-starter-prismic-farbe&demo-image=https%3A%2F%2Fimages.prismic.io%2Ffarbe%2FaNF3Sp5xUNkB0-5F_screenshot-fullscreen.jpg&demo-url=https%3A%2F%2Fnuxt-starter-prismic-farbe.vercel.app%2F&demo-title=Nuxt%20Farbe%20%3A%203D%20eCommerce%20Template&demo-description=A%203D%20eCommerce%20website%20template%20powered%20by%20Nuxt%20and%20Prismic.
-[course-youtube]: https://www.youtube.com/watch?v=1ryWEqumhYI
+- Product data is fetched during the static build, so the catalogue and prices are baked into the generated pages.
+- Checkout runs in demo mode: it validates the flow, clears the cart, and shows the thank-you page without charging a card.
+- Real Stripe checkout requires a Node.js server runtime, a Stripe secret key, and a deployed backend. That is outside the scope of a GitHub Pages-only deployment.
+
+## Project identity
+
+- **Developer:** Adhavan T S B
+- **Brand:** ADHAVAN
+- **GitHub:** [ADHAVANTSB](https://github.com/ADHAVANTSB)
+- **Live deployment:** [adhavantsb.github.io/AD-FlimRoll-Ecom](https://adhavantsb.github.io/AD-FlimRoll-Ecom/)
+
+## Credits and license
+
+This project is an adaptation of the open-source [Farbe starter](https://github.com/prismicio-community/nuxt-starter-prismic-farbe) created by [Prismic](https://prismic.io). The original application source, design, 3D models, product artwork, and demo content remain the work of their original authors and are used under the Apache License 2.0.
+
+The GitHub Pages deployment configuration, static-hosting adaptation, project documentation, and personal project presentation are maintained by Adhavan T S B. Screenshots show this deployed implementation.
+
+Licensed under the [Apache License 2.0](LICENSE). The original copyright notice in [`LICENSE`](LICENSE) is preserved.
+
+Content is served from the public Farbe Prismic demo repository. The Farbe brand, product details, contact address, and social links shown in the storefront are demo content from that repository, not an ADHAVAN commercial storefront. Third-party libraries retain their own licenses and copyright notices.
