@@ -25,6 +25,10 @@ The site is statically generated and hosted entirely on GitHub Pages. No externa
   <img src="docs/screenshots/mobile.png" width="320" alt="Mobile layout">
 </p>
 
+## Visual parity
+
+The 3D hero, canvas, camera, responsive breakpoints, and scroll composition were measured against the reference Farbe site. See [docs/visual-parity.md](docs/visual-parity.md) for the measurements, side-by-side comparisons, and the animation-phase explanation behind the apparent pose differences.
+
 ## Features
 
 - Interactive 3D film canisters and packaging, rendered in the browser with TresJS and Three.js
